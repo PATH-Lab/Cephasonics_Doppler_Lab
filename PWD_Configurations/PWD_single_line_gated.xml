@@ -1,0 +1,408 @@
+<?xml version="1.0"?>
+<!--
+  ===================  STEPS 2-4 : SINGLE-LINE PWD (AXIALLY GATED - GATE A)  ===================
+  PW Doppler student-lab configuration 2 of 2.
+
+  1. Copy your optimal startBeamPosition, endBeamPosition, and prf from PWD_single_line_ungated.xml.
+  2. Edit startDepth and endDepth below (in metres) to bracket ONLY the axial range of the flow
+     channel measured on B-mode (keep focalDepth within [startDepth, endDepth]).
+  3. Record and dump ~1 minute at the default pump setting (60 RPM, 50% systole / 50% diastole).
+  4. Keep this XML UNCHANGED and record ~1 minute for each pump variation:
+       (a) 25% systole / 75% diastole at 60 RPM
+       (b) 80 RPM at 50% systole / 50% diastole
+
+  Search for 'EDIT' to locate the axial depth gate, beam position, and PRF settings.
+-->
+<SCAN xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xi="http://www.w3.org/2003/XInclude" name="CSK9130-xx">
+<ScanDef>
+	<PARAMETERS>
+		<probe>
+			<PhasedArrayProbe>
+				<sn>noSN</sn>
+				<name>CCPA6427</name>
+				<minFreq>2e+06</minFreq>
+				<maxFreq>4e+06</maxFreq>
+				<maxVoltage>120</maxVoltage>
+				<mapping>1</mapping>
+				<xLen>0.016</xLen>
+				<xNumElem>64</xNumElem>
+				<yLen>0.0965</yLen>
+				<yNumElem>1</yNumElem>
+				<startAtSurface>1</startAtSurface>
+				<inputImp>200</inputImp>
+				<matchLayers>
+					<matchLayer>
+						<index>0</index>
+						<spSound>5643</spSound>
+						<len>0.00394</len>
+					</matchLayer>
+					<matchLayer>
+						<index>1</index>
+						<spSound>3375</spSound>
+						<len>0.00226</len>
+					</matchLayer>
+					<matchLayer>
+						<index>2</index>
+						<spSound>1663</spSound>
+						<len>0.00137</len>
+					</matchLayer>
+				</matchLayers>
+				<index>0</index>
+			</PhasedArrayProbe>
+		</probe>
+		<spSound>1540</spSound>
+		<rxBufferSz>512</rxBufferSz>
+		<swMode>0</swMode>
+		<schedulerMode>INTERLEAVE_NONE</schedulerMode>
+	</PARAMETERS>
+	<FRAMES>
+		<FrameDef>
+			<PARAMETERS>
+				<mode>BMode</mode>
+				<reverse>0</reverse>
+				<rail>RAIL_A</rail>
+			</PARAMETERS>
+			<SUBFRAMES>
+				<SubFrameDef>
+					<PARAMETERS>
+						<shape>SECTOR</shape>
+						<numBeams>128</numBeams>
+						<numParallelBeams>1</numParallelBeams>
+						<txFreq>3000000.0000</txFreq>
+						<numCycles>2</numCycles>
+						<!-- ===== EDIT AXIAL GATE DEPTH WINDOW (metres, range along the beam) =====
+						     The PWD frame references this B-mode subframe (refSFDIdx 0), so narrowing startDepth
+						     and endDepth restricts the PWD axial range to the flow channel (the B-mode display is
+						     cropped to the same depth band). Set startDepth/endDepth from your B-mode measurement
+						     and keep focalDepth inside [startDepth, endDepth]. -->
+						<startDepth>0.055</startDepth>
+						<endDepth>0.080</endDepth>
+						<focalDepth>0.065</focalDepth>
+						<txFstop>6</txFstop>
+						<txWindow>TUKEY_0_75</txWindow>
+						<rxFstop>3</rxFstop>
+						<rxWindow>TUKEY_0_25</rxWindow>
+						<angle>60</angle>
+						<centerAngle>0</centerAngle>
+					</PARAMETERS>
+					<COMMANDS>
+						<AddImageLayout>
+							<name>layout0</name>
+							<width>512</width>
+							<height>512</height>
+							<ul x="-0.055" z="0" />
+							<lr x="0.055" z="0.10" />
+						</AddImageLayout>
+					</COMMANDS>
+				</SubFrameDef>
+			</SUBFRAMES>
+			<COMMANDS>
+				<EnableImgEnhFilter>
+					<paramFile>CardiacPRExHI.spf</paramFile>
+					<enable>1</enable>
+					<filterStage>PRE_SC</filterStage>
+					<blockNbr>0</blockNbr>
+					<setting>0</setting>
+				</EnableImgEnhFilter>
+				<SetBrightness>
+					<value>48</value>
+					<index>0</index>
+				</SetBrightness>
+				<SetDecimFiltCoeffs>
+					<coeffs>
+						<coeff>-0067</coeff> <coeff>-0066</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0064</coeff> <coeff>-0062</coeff> <coeff>-0059</coeff> <coeff>-0054</coeff> <coeff>-0048</coeff> <coeff>-0039</coeff> <coeff>-0028</coeff> <coeff>-0014</coeff> <coeff>00002</coeff> <coeff>00022</coeff> <coeff>00047</coeff> <coeff>00076</coeff> <coeff>00110</coeff> <coeff>00148</coeff> <coeff>00191</coeff> <coeff>00240</coeff> <coeff>00295</coeff> <coeff>00355</coeff> <coeff>00421</coeff> <coeff>00493</coeff> <coeff>00570</coeff> <coeff>00654</coeff> <coeff>00744</coeff> <coeff>00839</coeff> <coeff>00940</coeff> <coeff>01046</coeff> <coeff>01157</coeff> <coeff>01273</coeff> <coeff>01393</coeff> <coeff>01518</coeff> <coeff>01645</coeff> <coeff>01776</coeff> <coeff>01909</coeff> <coeff>02043</coeff> <coeff>02179</coeff> <coeff>02315</coeff> <coeff>02451</coeff> <coeff>02586</coeff> <coeff>02719</coeff> <coeff>02851</coeff> <coeff>02979</coeff> <coeff>03103</coeff> <coeff>03222</coeff> <coeff>03337</coeff> <coeff>03445</coeff> <coeff>03547</coeff> <coeff>03642</coeff> <coeff>03729</coeff> <coeff>03808</coeff> <coeff>03878</coeff> <coeff>03939</coeff> <coeff>03991</coeff> <coeff>04032</coeff> <coeff>04063</coeff> <coeff>04084</coeff> <coeff>04095</coeff> 
+						<coeff>-0067</coeff> <coeff>-0066</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0064</coeff> <coeff>-0062</coeff> <coeff>-0059</coeff> <coeff>-0054</coeff> <coeff>-0048</coeff> <coeff>-0039</coeff> <coeff>-0028</coeff> <coeff>-0014</coeff> <coeff>00002</coeff> <coeff>00022</coeff> <coeff>00047</coeff> <coeff>00076</coeff> <coeff>00110</coeff> <coeff>00148</coeff> <coeff>00191</coeff> <coeff>00240</coeff> <coeff>00295</coeff> <coeff>00355</coeff> <coeff>00421</coeff> <coeff>00493</coeff> <coeff>00570</coeff> <coeff>00654</coeff> <coeff>00744</coeff> <coeff>00839</coeff> <coeff>00940</coeff> <coeff>01046</coeff> <coeff>01157</coeff> <coeff>01273</coeff> <coeff>01393</coeff> <coeff>01518</coeff> <coeff>01645</coeff> <coeff>01776</coeff> <coeff>01909</coeff> <coeff>02043</coeff> <coeff>02179</coeff> <coeff>02315</coeff> <coeff>02451</coeff> <coeff>02586</coeff> <coeff>02719</coeff> <coeff>02851</coeff> <coeff>02979</coeff> <coeff>03103</coeff> <coeff>03222</coeff> <coeff>03337</coeff> <coeff>03445</coeff> <coeff>03547</coeff> <coeff>03642</coeff> <coeff>03729</coeff> <coeff>03808</coeff> <coeff>03878</coeff> <coeff>03939</coeff> <coeff>03991</coeff> <coeff>04032</coeff> <coeff>04063</coeff> <coeff>04084</coeff> <coeff>04095</coeff> 
+						<coeff>-0067</coeff> <coeff>-0066</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0064</coeff> <coeff>-0062</coeff> <coeff>-0059</coeff> <coeff>-0054</coeff> <coeff>-0048</coeff> <coeff>-0039</coeff> <coeff>-0028</coeff> <coeff>-0014</coeff> <coeff>00002</coeff> <coeff>00022</coeff> <coeff>00047</coeff> <coeff>00076</coeff> <coeff>00110</coeff> <coeff>00148</coeff> <coeff>00191</coeff> <coeff>00240</coeff> <coeff>00295</coeff> <coeff>00355</coeff> <coeff>00421</coeff> <coeff>00493</coeff> <coeff>00570</coeff> <coeff>00654</coeff> <coeff>00744</coeff> <coeff>00839</coeff> <coeff>00940</coeff> <coeff>01046</coeff> <coeff>01157</coeff> <coeff>01273</coeff> <coeff>01393</coeff> <coeff>01518</coeff> <coeff>01645</coeff> <coeff>01776</coeff> <coeff>01909</coeff> <coeff>02043</coeff> <coeff>02179</coeff> <coeff>02315</coeff> <coeff>02451</coeff> <coeff>02586</coeff> <coeff>02719</coeff> <coeff>02851</coeff> <coeff>02979</coeff> <coeff>03103</coeff> <coeff>03222</coeff> <coeff>03337</coeff> <coeff>03445</coeff> <coeff>03547</coeff> <coeff>03642</coeff> <coeff>03729</coeff> <coeff>03808</coeff> <coeff>03878</coeff> <coeff>03939</coeff> <coeff>03991</coeff> <coeff>04032</coeff> <coeff>04063</coeff> <coeff>04084</coeff> <coeff>04095</coeff> 
+						<coeff>-0067</coeff> <coeff>-0066</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0064</coeff> <coeff>-0062</coeff> <coeff>-0059</coeff> <coeff>-0054</coeff> <coeff>-0048</coeff> <coeff>-0039</coeff> <coeff>-0028</coeff> <coeff>-0014</coeff> <coeff>00002</coeff> <coeff>00022</coeff> <coeff>00047</coeff> <coeff>00076</coeff> <coeff>00110</coeff> <coeff>00148</coeff> <coeff>00191</coeff> <coeff>00240</coeff> <coeff>00295</coeff> <coeff>00355</coeff> <coeff>00421</coeff> <coeff>00493</coeff> <coeff>00570</coeff> <coeff>00654</coeff> <coeff>00744</coeff> <coeff>00839</coeff> <coeff>00940</coeff> <coeff>01046</coeff> <coeff>01157</coeff> <coeff>01273</coeff> <coeff>01393</coeff> <coeff>01518</coeff> <coeff>01645</coeff> <coeff>01776</coeff> <coeff>01909</coeff> <coeff>02043</coeff> <coeff>02179</coeff> <coeff>02315</coeff> <coeff>02451</coeff> <coeff>02586</coeff> <coeff>02719</coeff> <coeff>02851</coeff> <coeff>02979</coeff> <coeff>03103</coeff> <coeff>03222</coeff> <coeff>03337</coeff> <coeff>03445</coeff> <coeff>03547</coeff> <coeff>03642</coeff> <coeff>03729</coeff> <coeff>03808</coeff> <coeff>03878</coeff> <coeff>03939</coeff> <coeff>03991</coeff> <coeff>04032</coeff> <coeff>04063</coeff> <coeff>04084</coeff> <coeff>04095</coeff> 
+						<coeff>-0067</coeff> <coeff>-0066</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0064</coeff> <coeff>-0062</coeff> <coeff>-0059</coeff> <coeff>-0054</coeff> <coeff>-0048</coeff> <coeff>-0039</coeff> <coeff>-0028</coeff> <coeff>-0014</coeff> <coeff>00002</coeff> <coeff>00022</coeff> <coeff>00047</coeff> <coeff>00076</coeff> <coeff>00110</coeff> <coeff>00148</coeff> <coeff>00191</coeff> <coeff>00240</coeff> <coeff>00295</coeff> <coeff>00355</coeff> <coeff>00421</coeff> <coeff>00493</coeff> <coeff>00570</coeff> <coeff>00654</coeff> <coeff>00744</coeff> <coeff>00839</coeff> <coeff>00940</coeff> <coeff>01046</coeff> <coeff>01157</coeff> <coeff>01273</coeff> <coeff>01393</coeff> <coeff>01518</coeff> <coeff>01645</coeff> <coeff>01776</coeff> <coeff>01909</coeff> <coeff>02043</coeff> <coeff>02179</coeff> <coeff>02315</coeff> <coeff>02451</coeff> <coeff>02586</coeff> <coeff>02719</coeff> <coeff>02851</coeff> <coeff>02979</coeff> <coeff>03103</coeff> <coeff>03222</coeff> <coeff>03337</coeff> <coeff>03445</coeff> <coeff>03547</coeff> <coeff>03642</coeff> <coeff>03729</coeff> <coeff>03808</coeff> <coeff>03878</coeff> <coeff>03939</coeff> <coeff>03991</coeff> <coeff>04032</coeff> <coeff>04063</coeff> <coeff>04084</coeff> <coeff>04095</coeff> 
+						<coeff>-0067</coeff> <coeff>-0066</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0064</coeff> <coeff>-0062</coeff> <coeff>-0059</coeff> <coeff>-0054</coeff> <coeff>-0048</coeff> <coeff>-0039</coeff> <coeff>-0028</coeff> <coeff>-0014</coeff> <coeff>00002</coeff> <coeff>00022</coeff> <coeff>00047</coeff> <coeff>00076</coeff> <coeff>00110</coeff> <coeff>00148</coeff> <coeff>00191</coeff> <coeff>00240</coeff> <coeff>00295</coeff> <coeff>00355</coeff> <coeff>00421</coeff> <coeff>00493</coeff> <coeff>00570</coeff> <coeff>00654</coeff> <coeff>00744</coeff> <coeff>00839</coeff> <coeff>00940</coeff> <coeff>01046</coeff> <coeff>01157</coeff> <coeff>01273</coeff> <coeff>01393</coeff> <coeff>01518</coeff> <coeff>01645</coeff> <coeff>01776</coeff> <coeff>01909</coeff> <coeff>02043</coeff> <coeff>02179</coeff> <coeff>02315</coeff> <coeff>02451</coeff> <coeff>02586</coeff> <coeff>02719</coeff> <coeff>02851</coeff> <coeff>02979</coeff> <coeff>03103</coeff> <coeff>03222</coeff> <coeff>03337</coeff> <coeff>03445</coeff> <coeff>03547</coeff> <coeff>03642</coeff> <coeff>03729</coeff> <coeff>03808</coeff> <coeff>03878</coeff> <coeff>03939</coeff> <coeff>03991</coeff> <coeff>04032</coeff> <coeff>04063</coeff> <coeff>04084</coeff> <coeff>04095</coeff> 
+						<coeff>-0067</coeff> <coeff>-0066</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0064</coeff> <coeff>-0062</coeff> <coeff>-0059</coeff> <coeff>-0054</coeff> <coeff>-0048</coeff> <coeff>-0039</coeff> <coeff>-0028</coeff> <coeff>-0014</coeff> <coeff>00002</coeff> <coeff>00022</coeff> <coeff>00047</coeff> <coeff>00076</coeff> <coeff>00110</coeff> <coeff>00148</coeff> <coeff>00191</coeff> <coeff>00240</coeff> <coeff>00295</coeff> <coeff>00355</coeff> <coeff>00421</coeff> <coeff>00493</coeff> <coeff>00570</coeff> <coeff>00654</coeff> <coeff>00744</coeff> <coeff>00839</coeff> <coeff>00940</coeff> <coeff>01046</coeff> <coeff>01157</coeff> <coeff>01273</coeff> <coeff>01393</coeff> <coeff>01518</coeff> <coeff>01645</coeff> <coeff>01776</coeff> <coeff>01909</coeff> <coeff>02043</coeff> <coeff>02179</coeff> <coeff>02315</coeff> <coeff>02451</coeff> <coeff>02586</coeff> <coeff>02719</coeff> <coeff>02851</coeff> <coeff>02979</coeff> <coeff>03103</coeff> <coeff>03222</coeff> <coeff>03337</coeff> <coeff>03445</coeff> <coeff>03547</coeff> <coeff>03642</coeff> <coeff>03729</coeff> <coeff>03808</coeff> <coeff>03878</coeff> <coeff>03939</coeff> <coeff>03991</coeff> <coeff>04032</coeff> <coeff>04063</coeff> <coeff>04084</coeff> <coeff>04095</coeff> 
+						<coeff>-0067</coeff> <coeff>-0066</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0064</coeff> <coeff>-0062</coeff> <coeff>-0059</coeff> <coeff>-0054</coeff> <coeff>-0048</coeff> <coeff>-0039</coeff> <coeff>-0028</coeff> <coeff>-0014</coeff> <coeff>00002</coeff> <coeff>00022</coeff> <coeff>00047</coeff> <coeff>00076</coeff> <coeff>00110</coeff> <coeff>00148</coeff> <coeff>00191</coeff> <coeff>00240</coeff> <coeff>00295</coeff> <coeff>00355</coeff> <coeff>00421</coeff> <coeff>00493</coeff> <coeff>00570</coeff> <coeff>00654</coeff> <coeff>00744</coeff> <coeff>00839</coeff> <coeff>00940</coeff> <coeff>01046</coeff> <coeff>01157</coeff> <coeff>01273</coeff> <coeff>01393</coeff> <coeff>01518</coeff> <coeff>01645</coeff> <coeff>01776</coeff> <coeff>01909</coeff> <coeff>02043</coeff> <coeff>02179</coeff> <coeff>02315</coeff> <coeff>02451</coeff> <coeff>02586</coeff> <coeff>02719</coeff> <coeff>02851</coeff> <coeff>02979</coeff> <coeff>03103</coeff> <coeff>03222</coeff> <coeff>03337</coeff> <coeff>03445</coeff> <coeff>03547</coeff> <coeff>03642</coeff> <coeff>03729</coeff> <coeff>03808</coeff> <coeff>03878</coeff> <coeff>03939</coeff> <coeff>03991</coeff> <coeff>04032</coeff> <coeff>04063</coeff> <coeff>04084</coeff> <coeff>04095</coeff> 
+						<coeff>-0067</coeff> <coeff>-0066</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0064</coeff> <coeff>-0062</coeff> <coeff>-0059</coeff> <coeff>-0054</coeff> <coeff>-0048</coeff> <coeff>-0039</coeff> <coeff>-0028</coeff> <coeff>-0014</coeff> <coeff>00002</coeff> <coeff>00022</coeff> <coeff>00047</coeff> <coeff>00076</coeff> <coeff>00110</coeff> <coeff>00148</coeff> <coeff>00191</coeff> <coeff>00240</coeff> <coeff>00295</coeff> <coeff>00355</coeff> <coeff>00421</coeff> <coeff>00493</coeff> <coeff>00570</coeff> <coeff>00654</coeff> <coeff>00744</coeff> <coeff>00839</coeff> <coeff>00940</coeff> <coeff>01046</coeff> <coeff>01157</coeff> <coeff>01273</coeff> <coeff>01393</coeff> <coeff>01518</coeff> <coeff>01645</coeff> <coeff>01776</coeff> <coeff>01909</coeff> <coeff>02043</coeff> <coeff>02179</coeff> <coeff>02315</coeff> <coeff>02451</coeff> <coeff>02586</coeff> <coeff>02719</coeff> <coeff>02851</coeff> <coeff>02979</coeff> <coeff>03103</coeff> <coeff>03222</coeff> <coeff>03337</coeff> <coeff>03445</coeff> <coeff>03547</coeff> <coeff>03642</coeff> <coeff>03729</coeff> <coeff>03808</coeff> <coeff>03878</coeff> <coeff>03939</coeff> <coeff>03991</coeff> <coeff>04032</coeff> <coeff>04063</coeff> <coeff>04084</coeff> <coeff>04095</coeff> 
+						<coeff>-0067</coeff> <coeff>-0066</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0064</coeff> <coeff>-0062</coeff> <coeff>-0059</coeff> <coeff>-0054</coeff> <coeff>-0048</coeff> <coeff>-0039</coeff> <coeff>-0028</coeff> <coeff>-0014</coeff> <coeff>00002</coeff> <coeff>00022</coeff> <coeff>00047</coeff> <coeff>00076</coeff> <coeff>00110</coeff> <coeff>00148</coeff> <coeff>00191</coeff> <coeff>00240</coeff> <coeff>00295</coeff> <coeff>00355</coeff> <coeff>00421</coeff> <coeff>00493</coeff> <coeff>00570</coeff> <coeff>00654</coeff> <coeff>00744</coeff> <coeff>00839</coeff> <coeff>00940</coeff> <coeff>01046</coeff> <coeff>01157</coeff> <coeff>01273</coeff> <coeff>01393</coeff> <coeff>01518</coeff> <coeff>01645</coeff> <coeff>01776</coeff> <coeff>01909</coeff> <coeff>02043</coeff> <coeff>02179</coeff> <coeff>02315</coeff> <coeff>02451</coeff> <coeff>02586</coeff> <coeff>02719</coeff> <coeff>02851</coeff> <coeff>02979</coeff> <coeff>03103</coeff> <coeff>03222</coeff> <coeff>03337</coeff> <coeff>03445</coeff> <coeff>03547</coeff> <coeff>03642</coeff> <coeff>03729</coeff> <coeff>03808</coeff> <coeff>03878</coeff> <coeff>03939</coeff> <coeff>03991</coeff> <coeff>04032</coeff> <coeff>04063</coeff> <coeff>04084</coeff> <coeff>04095</coeff> 
+						<coeff>-0067</coeff> <coeff>-0066</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0064</coeff> <coeff>-0062</coeff> <coeff>-0059</coeff> <coeff>-0054</coeff> <coeff>-0048</coeff> <coeff>-0039</coeff> <coeff>-0028</coeff> <coeff>-0014</coeff> <coeff>00002</coeff> <coeff>00022</coeff> <coeff>00047</coeff> <coeff>00076</coeff> <coeff>00110</coeff> <coeff>00148</coeff> <coeff>00191</coeff> <coeff>00240</coeff> <coeff>00295</coeff> <coeff>00355</coeff> <coeff>00421</coeff> <coeff>00493</coeff> <coeff>00570</coeff> <coeff>00654</coeff> <coeff>00744</coeff> <coeff>00839</coeff> <coeff>00940</coeff> <coeff>01046</coeff> <coeff>01157</coeff> <coeff>01273</coeff> <coeff>01393</coeff> <coeff>01518</coeff> <coeff>01645</coeff> <coeff>01776</coeff> <coeff>01909</coeff> <coeff>02043</coeff> <coeff>02179</coeff> <coeff>02315</coeff> <coeff>02451</coeff> <coeff>02586</coeff> <coeff>02719</coeff> <coeff>02851</coeff> <coeff>02979</coeff> <coeff>03103</coeff> <coeff>03222</coeff> <coeff>03337</coeff> <coeff>03445</coeff> <coeff>03547</coeff> <coeff>03642</coeff> <coeff>03729</coeff> <coeff>03808</coeff> <coeff>03878</coeff> <coeff>03939</coeff> <coeff>03991</coeff> <coeff>04032</coeff> <coeff>04063</coeff> <coeff>04084</coeff> <coeff>04095</coeff> 
+						<coeff>-0067</coeff> <coeff>-0066</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0064</coeff> <coeff>-0062</coeff> <coeff>-0059</coeff> <coeff>-0054</coeff> <coeff>-0048</coeff> <coeff>-0039</coeff> <coeff>-0028</coeff> <coeff>-0014</coeff> <coeff>00002</coeff> <coeff>00022</coeff> <coeff>00047</coeff> <coeff>00076</coeff> <coeff>00110</coeff> <coeff>00148</coeff> <coeff>00191</coeff> <coeff>00240</coeff> <coeff>00295</coeff> <coeff>00355</coeff> <coeff>00421</coeff> <coeff>00493</coeff> <coeff>00570</coeff> <coeff>00654</coeff> <coeff>00744</coeff> <coeff>00839</coeff> <coeff>00940</coeff> <coeff>01046</coeff> <coeff>01157</coeff> <coeff>01273</coeff> <coeff>01393</coeff> <coeff>01518</coeff> <coeff>01645</coeff> <coeff>01776</coeff> <coeff>01909</coeff> <coeff>02043</coeff> <coeff>02179</coeff> <coeff>02315</coeff> <coeff>02451</coeff> <coeff>02586</coeff> <coeff>02719</coeff> <coeff>02851</coeff> <coeff>02979</coeff> <coeff>03103</coeff> <coeff>03222</coeff> <coeff>03337</coeff> <coeff>03445</coeff> <coeff>03547</coeff> <coeff>03642</coeff> <coeff>03729</coeff> <coeff>03808</coeff> <coeff>03878</coeff> <coeff>03939</coeff> <coeff>03991</coeff> <coeff>04032</coeff> <coeff>04063</coeff> <coeff>04084</coeff> <coeff>04095</coeff> 
+						<coeff>-0067</coeff> <coeff>-0066</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0064</coeff> <coeff>-0062</coeff> <coeff>-0059</coeff> <coeff>-0054</coeff> <coeff>-0048</coeff> <coeff>-0039</coeff> <coeff>-0028</coeff> <coeff>-0014</coeff> <coeff>00002</coeff> <coeff>00022</coeff> <coeff>00047</coeff> <coeff>00076</coeff> <coeff>00110</coeff> <coeff>00148</coeff> <coeff>00191</coeff> <coeff>00240</coeff> <coeff>00295</coeff> <coeff>00355</coeff> <coeff>00421</coeff> <coeff>00493</coeff> <coeff>00570</coeff> <coeff>00654</coeff> <coeff>00744</coeff> <coeff>00839</coeff> <coeff>00940</coeff> <coeff>01046</coeff> <coeff>01157</coeff> <coeff>01273</coeff> <coeff>01393</coeff> <coeff>01518</coeff> <coeff>01645</coeff> <coeff>01776</coeff> <coeff>01909</coeff> <coeff>02043</coeff> <coeff>02179</coeff> <coeff>02315</coeff> <coeff>02451</coeff> <coeff>02586</coeff> <coeff>02719</coeff> <coeff>02851</coeff> <coeff>02979</coeff> <coeff>03103</coeff> <coeff>03222</coeff> <coeff>03337</coeff> <coeff>03445</coeff> <coeff>03547</coeff> <coeff>03642</coeff> <coeff>03729</coeff> <coeff>03808</coeff> <coeff>03878</coeff> <coeff>03939</coeff> <coeff>03991</coeff> <coeff>04032</coeff> <coeff>04063</coeff> <coeff>04084</coeff> <coeff>04095</coeff> 
+						<coeff>-0067</coeff> <coeff>-0066</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0064</coeff> <coeff>-0062</coeff> <coeff>-0059</coeff> <coeff>-0054</coeff> <coeff>-0048</coeff> <coeff>-0039</coeff> <coeff>-0028</coeff> <coeff>-0014</coeff> <coeff>00002</coeff> <coeff>00022</coeff> <coeff>00047</coeff> <coeff>00076</coeff> <coeff>00110</coeff> <coeff>00148</coeff> <coeff>00191</coeff> <coeff>00240</coeff> <coeff>00295</coeff> <coeff>00355</coeff> <coeff>00421</coeff> <coeff>00493</coeff> <coeff>00570</coeff> <coeff>00654</coeff> <coeff>00744</coeff> <coeff>00839</coeff> <coeff>00940</coeff> <coeff>01046</coeff> <coeff>01157</coeff> <coeff>01273</coeff> <coeff>01393</coeff> <coeff>01518</coeff> <coeff>01645</coeff> <coeff>01776</coeff> <coeff>01909</coeff> <coeff>02043</coeff> <coeff>02179</coeff> <coeff>02315</coeff> <coeff>02451</coeff> <coeff>02586</coeff> <coeff>02719</coeff> <coeff>02851</coeff> <coeff>02979</coeff> <coeff>03103</coeff> <coeff>03222</coeff> <coeff>03337</coeff> <coeff>03445</coeff> <coeff>03547</coeff> <coeff>03642</coeff> <coeff>03729</coeff> <coeff>03808</coeff> <coeff>03878</coeff> <coeff>03939</coeff> <coeff>03991</coeff> <coeff>04032</coeff> <coeff>04063</coeff> <coeff>04084</coeff> <coeff>04095</coeff> 
+						<coeff>-0067</coeff> <coeff>-0066</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0064</coeff> <coeff>-0062</coeff> <coeff>-0059</coeff> <coeff>-0054</coeff> <coeff>-0048</coeff> <coeff>-0039</coeff> <coeff>-0028</coeff> <coeff>-0014</coeff> <coeff>00002</coeff> <coeff>00022</coeff> <coeff>00047</coeff> <coeff>00076</coeff> <coeff>00110</coeff> <coeff>00148</coeff> <coeff>00191</coeff> <coeff>00240</coeff> <coeff>00295</coeff> <coeff>00355</coeff> <coeff>00421</coeff> <coeff>00493</coeff> <coeff>00570</coeff> <coeff>00654</coeff> <coeff>00744</coeff> <coeff>00839</coeff> <coeff>00940</coeff> <coeff>01046</coeff> <coeff>01157</coeff> <coeff>01273</coeff> <coeff>01393</coeff> <coeff>01518</coeff> <coeff>01645</coeff> <coeff>01776</coeff> <coeff>01909</coeff> <coeff>02043</coeff> <coeff>02179</coeff> <coeff>02315</coeff> <coeff>02451</coeff> <coeff>02586</coeff> <coeff>02719</coeff> <coeff>02851</coeff> <coeff>02979</coeff> <coeff>03103</coeff> <coeff>03222</coeff> <coeff>03337</coeff> <coeff>03445</coeff> <coeff>03547</coeff> <coeff>03642</coeff> <coeff>03729</coeff> <coeff>03808</coeff> <coeff>03878</coeff> <coeff>03939</coeff> <coeff>03991</coeff> <coeff>04032</coeff> <coeff>04063</coeff> <coeff>04084</coeff> <coeff>04095</coeff> 
+						<coeff>-0067</coeff> <coeff>-0066</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0064</coeff> <coeff>-0062</coeff> <coeff>-0059</coeff> <coeff>-0054</coeff> <coeff>-0048</coeff> <coeff>-0039</coeff> <coeff>-0028</coeff> <coeff>-0014</coeff> <coeff>00002</coeff> <coeff>00022</coeff> <coeff>00047</coeff> <coeff>00076</coeff> <coeff>00110</coeff> <coeff>00148</coeff> <coeff>00191</coeff> <coeff>00240</coeff> <coeff>00295</coeff> <coeff>00355</coeff> <coeff>00421</coeff> <coeff>00493</coeff> <coeff>00570</coeff> <coeff>00654</coeff> <coeff>00744</coeff> <coeff>00839</coeff> <coeff>00940</coeff> <coeff>01046</coeff> <coeff>01157</coeff> <coeff>01273</coeff> <coeff>01393</coeff> <coeff>01518</coeff> <coeff>01645</coeff> <coeff>01776</coeff> <coeff>01909</coeff> <coeff>02043</coeff> <coeff>02179</coeff> <coeff>02315</coeff> <coeff>02451</coeff> <coeff>02586</coeff> <coeff>02719</coeff> <coeff>02851</coeff> <coeff>02979</coeff> <coeff>03103</coeff> <coeff>03222</coeff> <coeff>03337</coeff> <coeff>03445</coeff> <coeff>03547</coeff> <coeff>03642</coeff> <coeff>03729</coeff> <coeff>03808</coeff> <coeff>03878</coeff> <coeff>03939</coeff> <coeff>03991</coeff> <coeff>04032</coeff> <coeff>04063</coeff> <coeff>04084</coeff> <coeff>04095</coeff> 
+						<coeff>-0067</coeff> <coeff>-0066</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0064</coeff> <coeff>-0062</coeff> <coeff>-0059</coeff> <coeff>-0054</coeff> <coeff>-0048</coeff> <coeff>-0039</coeff> <coeff>-0028</coeff> <coeff>-0014</coeff> <coeff>00002</coeff> <coeff>00022</coeff> <coeff>00047</coeff> <coeff>00076</coeff> <coeff>00110</coeff> <coeff>00148</coeff> <coeff>00191</coeff> <coeff>00240</coeff> <coeff>00295</coeff> <coeff>00355</coeff> <coeff>00421</coeff> <coeff>00493</coeff> <coeff>00570</coeff> <coeff>00654</coeff> <coeff>00744</coeff> <coeff>00839</coeff> <coeff>00940</coeff> <coeff>01046</coeff> <coeff>01157</coeff> <coeff>01273</coeff> <coeff>01393</coeff> <coeff>01518</coeff> <coeff>01645</coeff> <coeff>01776</coeff> <coeff>01909</coeff> <coeff>02043</coeff> <coeff>02179</coeff> <coeff>02315</coeff> <coeff>02451</coeff> <coeff>02586</coeff> <coeff>02719</coeff> <coeff>02851</coeff> <coeff>02979</coeff> <coeff>03103</coeff> <coeff>03222</coeff> <coeff>03337</coeff> <coeff>03445</coeff> <coeff>03547</coeff> <coeff>03642</coeff> <coeff>03729</coeff> <coeff>03808</coeff> <coeff>03878</coeff> <coeff>03939</coeff> <coeff>03991</coeff> <coeff>04032</coeff> <coeff>04063</coeff> <coeff>04084</coeff> <coeff>04095</coeff> 
+						<coeff>-0067</coeff> <coeff>-0066</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0064</coeff> <coeff>-0062</coeff> <coeff>-0059</coeff> <coeff>-0054</coeff> <coeff>-0048</coeff> <coeff>-0039</coeff> <coeff>-0028</coeff> <coeff>-0014</coeff> <coeff>00002</coeff> <coeff>00022</coeff> <coeff>00047</coeff> <coeff>00076</coeff> <coeff>00110</coeff> <coeff>00148</coeff> <coeff>00191</coeff> <coeff>00240</coeff> <coeff>00295</coeff> <coeff>00355</coeff> <coeff>00421</coeff> <coeff>00493</coeff> <coeff>00570</coeff> <coeff>00654</coeff> <coeff>00744</coeff> <coeff>00839</coeff> <coeff>00940</coeff> <coeff>01046</coeff> <coeff>01157</coeff> <coeff>01273</coeff> <coeff>01393</coeff> <coeff>01518</coeff> <coeff>01645</coeff> <coeff>01776</coeff> <coeff>01909</coeff> <coeff>02043</coeff> <coeff>02179</coeff> <coeff>02315</coeff> <coeff>02451</coeff> <coeff>02586</coeff> <coeff>02719</coeff> <coeff>02851</coeff> <coeff>02979</coeff> <coeff>03103</coeff> <coeff>03222</coeff> <coeff>03337</coeff> <coeff>03445</coeff> <coeff>03547</coeff> <coeff>03642</coeff> <coeff>03729</coeff> <coeff>03808</coeff> <coeff>03878</coeff> <coeff>03939</coeff> <coeff>03991</coeff> <coeff>04032</coeff> <coeff>04063</coeff> <coeff>04084</coeff> <coeff>04095</coeff> 
+						<coeff>-0067</coeff> <coeff>-0066</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0064</coeff> <coeff>-0062</coeff> <coeff>-0059</coeff> <coeff>-0054</coeff> <coeff>-0048</coeff> <coeff>-0039</coeff> <coeff>-0028</coeff> <coeff>-0014</coeff> <coeff>00002</coeff> <coeff>00022</coeff> <coeff>00047</coeff> <coeff>00076</coeff> <coeff>00110</coeff> <coeff>00148</coeff> <coeff>00191</coeff> <coeff>00240</coeff> <coeff>00295</coeff> <coeff>00355</coeff> <coeff>00421</coeff> <coeff>00493</coeff> <coeff>00570</coeff> <coeff>00654</coeff> <coeff>00744</coeff> <coeff>00839</coeff> <coeff>00940</coeff> <coeff>01046</coeff> <coeff>01157</coeff> <coeff>01273</coeff> <coeff>01393</coeff> <coeff>01518</coeff> <coeff>01645</coeff> <coeff>01776</coeff> <coeff>01909</coeff> <coeff>02043</coeff> <coeff>02179</coeff> <coeff>02315</coeff> <coeff>02451</coeff> <coeff>02586</coeff> <coeff>02719</coeff> <coeff>02851</coeff> <coeff>02979</coeff> <coeff>03103</coeff> <coeff>03222</coeff> <coeff>03337</coeff> <coeff>03445</coeff> <coeff>03547</coeff> <coeff>03642</coeff> <coeff>03729</coeff> <coeff>03808</coeff> <coeff>03878</coeff> <coeff>03939</coeff> <coeff>03991</coeff> <coeff>04032</coeff> <coeff>04063</coeff> <coeff>04084</coeff> <coeff>04095</coeff> 
+						<coeff>-0067</coeff> <coeff>-0066</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0064</coeff> <coeff>-0062</coeff> <coeff>-0059</coeff> <coeff>-0054</coeff> <coeff>-0048</coeff> <coeff>-0039</coeff> <coeff>-0028</coeff> <coeff>-0014</coeff> <coeff>00002</coeff> <coeff>00022</coeff> <coeff>00047</coeff> <coeff>00076</coeff> <coeff>00110</coeff> <coeff>00148</coeff> <coeff>00191</coeff> <coeff>00240</coeff> <coeff>00295</coeff> <coeff>00355</coeff> <coeff>00421</coeff> <coeff>00493</coeff> <coeff>00570</coeff> <coeff>00654</coeff> <coeff>00744</coeff> <coeff>00839</coeff> <coeff>00940</coeff> <coeff>01046</coeff> <coeff>01157</coeff> <coeff>01273</coeff> <coeff>01393</coeff> <coeff>01518</coeff> <coeff>01645</coeff> <coeff>01776</coeff> <coeff>01909</coeff> <coeff>02043</coeff> <coeff>02179</coeff> <coeff>02315</coeff> <coeff>02451</coeff> <coeff>02586</coeff> <coeff>02719</coeff> <coeff>02851</coeff> <coeff>02979</coeff> <coeff>03103</coeff> <coeff>03222</coeff> <coeff>03337</coeff> <coeff>03445</coeff> <coeff>03547</coeff> <coeff>03642</coeff> <coeff>03729</coeff> <coeff>03808</coeff> <coeff>03878</coeff> <coeff>03939</coeff> <coeff>03991</coeff> <coeff>04032</coeff> <coeff>04063</coeff> <coeff>04084</coeff> <coeff>04095</coeff> 
+						<coeff>-0067</coeff> <coeff>-0066</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0064</coeff> <coeff>-0062</coeff> <coeff>-0059</coeff> <coeff>-0054</coeff> <coeff>-0048</coeff> <coeff>-0039</coeff> <coeff>-0028</coeff> <coeff>-0014</coeff> <coeff>00002</coeff> <coeff>00022</coeff> <coeff>00047</coeff> <coeff>00076</coeff> <coeff>00110</coeff> <coeff>00148</coeff> <coeff>00191</coeff> <coeff>00240</coeff> <coeff>00295</coeff> <coeff>00355</coeff> <coeff>00421</coeff> <coeff>00493</coeff> <coeff>00570</coeff> <coeff>00654</coeff> <coeff>00744</coeff> <coeff>00839</coeff> <coeff>00940</coeff> <coeff>01046</coeff> <coeff>01157</coeff> <coeff>01273</coeff> <coeff>01393</coeff> <coeff>01518</coeff> <coeff>01645</coeff> <coeff>01776</coeff> <coeff>01909</coeff> <coeff>02043</coeff> <coeff>02179</coeff> <coeff>02315</coeff> <coeff>02451</coeff> <coeff>02586</coeff> <coeff>02719</coeff> <coeff>02851</coeff> <coeff>02979</coeff> <coeff>03103</coeff> <coeff>03222</coeff> <coeff>03337</coeff> <coeff>03445</coeff> <coeff>03547</coeff> <coeff>03642</coeff> <coeff>03729</coeff> <coeff>03808</coeff> <coeff>03878</coeff> <coeff>03939</coeff> <coeff>03991</coeff> <coeff>04032</coeff> <coeff>04063</coeff> <coeff>04084</coeff> <coeff>04095</coeff> 
+						<coeff>-0067</coeff> <coeff>-0066</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0064</coeff> <coeff>-0062</coeff> <coeff>-0059</coeff> <coeff>-0054</coeff> <coeff>-0048</coeff> <coeff>-0039</coeff> <coeff>-0028</coeff> <coeff>-0014</coeff> <coeff>00002</coeff> <coeff>00022</coeff> <coeff>00047</coeff> <coeff>00076</coeff> <coeff>00110</coeff> <coeff>00148</coeff> <coeff>00191</coeff> <coeff>00240</coeff> <coeff>00295</coeff> <coeff>00355</coeff> <coeff>00421</coeff> <coeff>00493</coeff> <coeff>00570</coeff> <coeff>00654</coeff> <coeff>00744</coeff> <coeff>00839</coeff> <coeff>00940</coeff> <coeff>01046</coeff> <coeff>01157</coeff> <coeff>01273</coeff> <coeff>01393</coeff> <coeff>01518</coeff> <coeff>01645</coeff> <coeff>01776</coeff> <coeff>01909</coeff> <coeff>02043</coeff> <coeff>02179</coeff> <coeff>02315</coeff> <coeff>02451</coeff> <coeff>02586</coeff> <coeff>02719</coeff> <coeff>02851</coeff> <coeff>02979</coeff> <coeff>03103</coeff> <coeff>03222</coeff> <coeff>03337</coeff> <coeff>03445</coeff> <coeff>03547</coeff> <coeff>03642</coeff> <coeff>03729</coeff> <coeff>03808</coeff> <coeff>03878</coeff> <coeff>03939</coeff> <coeff>03991</coeff> <coeff>04032</coeff> <coeff>04063</coeff> <coeff>04084</coeff> <coeff>04095</coeff> 
+						<coeff>-0067</coeff> <coeff>-0066</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0064</coeff> <coeff>-0062</coeff> <coeff>-0059</coeff> <coeff>-0054</coeff> <coeff>-0048</coeff> <coeff>-0039</coeff> <coeff>-0028</coeff> <coeff>-0014</coeff> <coeff>00002</coeff> <coeff>00022</coeff> <coeff>00047</coeff> <coeff>00076</coeff> <coeff>00110</coeff> <coeff>00148</coeff> <coeff>00191</coeff> <coeff>00240</coeff> <coeff>00295</coeff> <coeff>00355</coeff> <coeff>00421</coeff> <coeff>00493</coeff> <coeff>00570</coeff> <coeff>00654</coeff> <coeff>00744</coeff> <coeff>00839</coeff> <coeff>00940</coeff> <coeff>01046</coeff> <coeff>01157</coeff> <coeff>01273</coeff> <coeff>01393</coeff> <coeff>01518</coeff> <coeff>01645</coeff> <coeff>01776</coeff> <coeff>01909</coeff> <coeff>02043</coeff> <coeff>02179</coeff> <coeff>02315</coeff> <coeff>02451</coeff> <coeff>02586</coeff> <coeff>02719</coeff> <coeff>02851</coeff> <coeff>02979</coeff> <coeff>03103</coeff> <coeff>03222</coeff> <coeff>03337</coeff> <coeff>03445</coeff> <coeff>03547</coeff> <coeff>03642</coeff> <coeff>03729</coeff> <coeff>03808</coeff> <coeff>03878</coeff> <coeff>03939</coeff> <coeff>03991</coeff> <coeff>04032</coeff> <coeff>04063</coeff> <coeff>04084</coeff> <coeff>04095</coeff> 
+						<coeff>-0067</coeff> <coeff>-0066</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0064</coeff> <coeff>-0062</coeff> <coeff>-0059</coeff> <coeff>-0054</coeff> <coeff>-0048</coeff> <coeff>-0039</coeff> <coeff>-0028</coeff> <coeff>-0014</coeff> <coeff>00002</coeff> <coeff>00022</coeff> <coeff>00047</coeff> <coeff>00076</coeff> <coeff>00110</coeff> <coeff>00148</coeff> <coeff>00191</coeff> <coeff>00240</coeff> <coeff>00295</coeff> <coeff>00355</coeff> <coeff>00421</coeff> <coeff>00493</coeff> <coeff>00570</coeff> <coeff>00654</coeff> <coeff>00744</coeff> <coeff>00839</coeff> <coeff>00940</coeff> <coeff>01046</coeff> <coeff>01157</coeff> <coeff>01273</coeff> <coeff>01393</coeff> <coeff>01518</coeff> <coeff>01645</coeff> <coeff>01776</coeff> <coeff>01909</coeff> <coeff>02043</coeff> <coeff>02179</coeff> <coeff>02315</coeff> <coeff>02451</coeff> <coeff>02586</coeff> <coeff>02719</coeff> <coeff>02851</coeff> <coeff>02979</coeff> <coeff>03103</coeff> <coeff>03222</coeff> <coeff>03337</coeff> <coeff>03445</coeff> <coeff>03547</coeff> <coeff>03642</coeff> <coeff>03729</coeff> <coeff>03808</coeff> <coeff>03878</coeff> <coeff>03939</coeff> <coeff>03991</coeff> <coeff>04032</coeff> <coeff>04063</coeff> <coeff>04084</coeff> <coeff>04095</coeff> 
+						<coeff>-0067</coeff> <coeff>-0066</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0064</coeff> <coeff>-0062</coeff> <coeff>-0059</coeff> <coeff>-0054</coeff> <coeff>-0048</coeff> <coeff>-0039</coeff> <coeff>-0028</coeff> <coeff>-0014</coeff> <coeff>00002</coeff> <coeff>00022</coeff> <coeff>00047</coeff> <coeff>00076</coeff> <coeff>00110</coeff> <coeff>00148</coeff> <coeff>00191</coeff> <coeff>00240</coeff> <coeff>00295</coeff> <coeff>00355</coeff> <coeff>00421</coeff> <coeff>00493</coeff> <coeff>00570</coeff> <coeff>00654</coeff> <coeff>00744</coeff> <coeff>00839</coeff> <coeff>00940</coeff> <coeff>01046</coeff> <coeff>01157</coeff> <coeff>01273</coeff> <coeff>01393</coeff> <coeff>01518</coeff> <coeff>01645</coeff> <coeff>01776</coeff> <coeff>01909</coeff> <coeff>02043</coeff> <coeff>02179</coeff> <coeff>02315</coeff> <coeff>02451</coeff> <coeff>02586</coeff> <coeff>02719</coeff> <coeff>02851</coeff> <coeff>02979</coeff> <coeff>03103</coeff> <coeff>03222</coeff> <coeff>03337</coeff> <coeff>03445</coeff> <coeff>03547</coeff> <coeff>03642</coeff> <coeff>03729</coeff> <coeff>03808</coeff> <coeff>03878</coeff> <coeff>03939</coeff> <coeff>03991</coeff> <coeff>04032</coeff> <coeff>04063</coeff> <coeff>04084</coeff> <coeff>04095</coeff> 
+						<coeff>-0067</coeff> <coeff>-0066</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0064</coeff> <coeff>-0062</coeff> <coeff>-0059</coeff> <coeff>-0054</coeff> <coeff>-0048</coeff> <coeff>-0039</coeff> <coeff>-0028</coeff> <coeff>-0014</coeff> <coeff>00002</coeff> <coeff>00022</coeff> <coeff>00047</coeff> <coeff>00076</coeff> <coeff>00110</coeff> <coeff>00148</coeff> <coeff>00191</coeff> <coeff>00240</coeff> <coeff>00295</coeff> <coeff>00355</coeff> <coeff>00421</coeff> <coeff>00493</coeff> <coeff>00570</coeff> <coeff>00654</coeff> <coeff>00744</coeff> <coeff>00839</coeff> <coeff>00940</coeff> <coeff>01046</coeff> <coeff>01157</coeff> <coeff>01273</coeff> <coeff>01393</coeff> <coeff>01518</coeff> <coeff>01645</coeff> <coeff>01776</coeff> <coeff>01909</coeff> <coeff>02043</coeff> <coeff>02179</coeff> <coeff>02315</coeff> <coeff>02451</coeff> <coeff>02586</coeff> <coeff>02719</coeff> <coeff>02851</coeff> <coeff>02979</coeff> <coeff>03103</coeff> <coeff>03222</coeff> <coeff>03337</coeff> <coeff>03445</coeff> <coeff>03547</coeff> <coeff>03642</coeff> <coeff>03729</coeff> <coeff>03808</coeff> <coeff>03878</coeff> <coeff>03939</coeff> <coeff>03991</coeff> <coeff>04032</coeff> <coeff>04063</coeff> <coeff>04084</coeff> <coeff>04095</coeff> 
+						<coeff>-0067</coeff> <coeff>-0066</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0064</coeff> <coeff>-0062</coeff> <coeff>-0059</coeff> <coeff>-0054</coeff> <coeff>-0048</coeff> <coeff>-0039</coeff> <coeff>-0028</coeff> <coeff>-0014</coeff> <coeff>00002</coeff> <coeff>00022</coeff> <coeff>00047</coeff> <coeff>00076</coeff> <coeff>00110</coeff> <coeff>00148</coeff> <coeff>00191</coeff> <coeff>00240</coeff> <coeff>00295</coeff> <coeff>00355</coeff> <coeff>00421</coeff> <coeff>00493</coeff> <coeff>00570</coeff> <coeff>00654</coeff> <coeff>00744</coeff> <coeff>00839</coeff> <coeff>00940</coeff> <coeff>01046</coeff> <coeff>01157</coeff> <coeff>01273</coeff> <coeff>01393</coeff> <coeff>01518</coeff> <coeff>01645</coeff> <coeff>01776</coeff> <coeff>01909</coeff> <coeff>02043</coeff> <coeff>02179</coeff> <coeff>02315</coeff> <coeff>02451</coeff> <coeff>02586</coeff> <coeff>02719</coeff> <coeff>02851</coeff> <coeff>02979</coeff> <coeff>03103</coeff> <coeff>03222</coeff> <coeff>03337</coeff> <coeff>03445</coeff> <coeff>03547</coeff> <coeff>03642</coeff> <coeff>03729</coeff> <coeff>03808</coeff> <coeff>03878</coeff> <coeff>03939</coeff> <coeff>03991</coeff> <coeff>04032</coeff> <coeff>04063</coeff> <coeff>04084</coeff> <coeff>04095</coeff> 
+						<coeff>-0067</coeff> <coeff>-0066</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0064</coeff> <coeff>-0062</coeff> <coeff>-0059</coeff> <coeff>-0054</coeff> <coeff>-0048</coeff> <coeff>-0039</coeff> <coeff>-0028</coeff> <coeff>-0014</coeff> <coeff>00002</coeff> <coeff>00022</coeff> <coeff>00047</coeff> <coeff>00076</coeff> <coeff>00110</coeff> <coeff>00148</coeff> <coeff>00191</coeff> <coeff>00240</coeff> <coeff>00295</coeff> <coeff>00355</coeff> <coeff>00421</coeff> <coeff>00493</coeff> <coeff>00570</coeff> <coeff>00654</coeff> <coeff>00744</coeff> <coeff>00839</coeff> <coeff>00940</coeff> <coeff>01046</coeff> <coeff>01157</coeff> <coeff>01273</coeff> <coeff>01393</coeff> <coeff>01518</coeff> <coeff>01645</coeff> <coeff>01776</coeff> <coeff>01909</coeff> <coeff>02043</coeff> <coeff>02179</coeff> <coeff>02315</coeff> <coeff>02451</coeff> <coeff>02586</coeff> <coeff>02719</coeff> <coeff>02851</coeff> <coeff>02979</coeff> <coeff>03103</coeff> <coeff>03222</coeff> <coeff>03337</coeff> <coeff>03445</coeff> <coeff>03547</coeff> <coeff>03642</coeff> <coeff>03729</coeff> <coeff>03808</coeff> <coeff>03878</coeff> <coeff>03939</coeff> <coeff>03991</coeff> <coeff>04032</coeff> <coeff>04063</coeff> <coeff>04084</coeff> <coeff>04095</coeff> 
+						<coeff>-0067</coeff> <coeff>-0066</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0064</coeff> <coeff>-0062</coeff> <coeff>-0059</coeff> <coeff>-0054</coeff> <coeff>-0048</coeff> <coeff>-0039</coeff> <coeff>-0028</coeff> <coeff>-0014</coeff> <coeff>00002</coeff> <coeff>00022</coeff> <coeff>00047</coeff> <coeff>00076</coeff> <coeff>00110</coeff> <coeff>00148</coeff> <coeff>00191</coeff> <coeff>00240</coeff> <coeff>00295</coeff> <coeff>00355</coeff> <coeff>00421</coeff> <coeff>00493</coeff> <coeff>00570</coeff> <coeff>00654</coeff> <coeff>00744</coeff> <coeff>00839</coeff> <coeff>00940</coeff> <coeff>01046</coeff> <coeff>01157</coeff> <coeff>01273</coeff> <coeff>01393</coeff> <coeff>01518</coeff> <coeff>01645</coeff> <coeff>01776</coeff> <coeff>01909</coeff> <coeff>02043</coeff> <coeff>02179</coeff> <coeff>02315</coeff> <coeff>02451</coeff> <coeff>02586</coeff> <coeff>02719</coeff> <coeff>02851</coeff> <coeff>02979</coeff> <coeff>03103</coeff> <coeff>03222</coeff> <coeff>03337</coeff> <coeff>03445</coeff> <coeff>03547</coeff> <coeff>03642</coeff> <coeff>03729</coeff> <coeff>03808</coeff> <coeff>03878</coeff> <coeff>03939</coeff> <coeff>03991</coeff> <coeff>04032</coeff> <coeff>04063</coeff> <coeff>04084</coeff> <coeff>04095</coeff> 
+						<coeff>-0067</coeff> <coeff>-0066</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0064</coeff> <coeff>-0062</coeff> <coeff>-0059</coeff> <coeff>-0054</coeff> <coeff>-0048</coeff> <coeff>-0039</coeff> <coeff>-0028</coeff> <coeff>-0014</coeff> <coeff>00002</coeff> <coeff>00022</coeff> <coeff>00047</coeff> <coeff>00076</coeff> <coeff>00110</coeff> <coeff>00148</coeff> <coeff>00191</coeff> <coeff>00240</coeff> <coeff>00295</coeff> <coeff>00355</coeff> <coeff>00421</coeff> <coeff>00493</coeff> <coeff>00570</coeff> <coeff>00654</coeff> <coeff>00744</coeff> <coeff>00839</coeff> <coeff>00940</coeff> <coeff>01046</coeff> <coeff>01157</coeff> <coeff>01273</coeff> <coeff>01393</coeff> <coeff>01518</coeff> <coeff>01645</coeff> <coeff>01776</coeff> <coeff>01909</coeff> <coeff>02043</coeff> <coeff>02179</coeff> <coeff>02315</coeff> <coeff>02451</coeff> <coeff>02586</coeff> <coeff>02719</coeff> <coeff>02851</coeff> <coeff>02979</coeff> <coeff>03103</coeff> <coeff>03222</coeff> <coeff>03337</coeff> <coeff>03445</coeff> <coeff>03547</coeff> <coeff>03642</coeff> <coeff>03729</coeff> <coeff>03808</coeff> <coeff>03878</coeff> <coeff>03939</coeff> <coeff>03991</coeff> <coeff>04032</coeff> <coeff>04063</coeff> <coeff>04084</coeff> <coeff>04095</coeff> 
+						<coeff>-0067</coeff> <coeff>-0066</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0064</coeff> <coeff>-0062</coeff> <coeff>-0059</coeff> <coeff>-0054</coeff> <coeff>-0048</coeff> <coeff>-0039</coeff> <coeff>-0028</coeff> <coeff>-0014</coeff> <coeff>00002</coeff> <coeff>00022</coeff> <coeff>00047</coeff> <coeff>00076</coeff> <coeff>00110</coeff> <coeff>00148</coeff> <coeff>00191</coeff> <coeff>00240</coeff> <coeff>00295</coeff> <coeff>00355</coeff> <coeff>00421</coeff> <coeff>00493</coeff> <coeff>00570</coeff> <coeff>00654</coeff> <coeff>00744</coeff> <coeff>00839</coeff> <coeff>00940</coeff> <coeff>01046</coeff> <coeff>01157</coeff> <coeff>01273</coeff> <coeff>01393</coeff> <coeff>01518</coeff> <coeff>01645</coeff> <coeff>01776</coeff> <coeff>01909</coeff> <coeff>02043</coeff> <coeff>02179</coeff> <coeff>02315</coeff> <coeff>02451</coeff> <coeff>02586</coeff> <coeff>02719</coeff> <coeff>02851</coeff> <coeff>02979</coeff> <coeff>03103</coeff> <coeff>03222</coeff> <coeff>03337</coeff> <coeff>03445</coeff> <coeff>03547</coeff> <coeff>03642</coeff> <coeff>03729</coeff> <coeff>03808</coeff> <coeff>03878</coeff> <coeff>03939</coeff> <coeff>03991</coeff> <coeff>04032</coeff> <coeff>04063</coeff> <coeff>04084</coeff> <coeff>04095</coeff> 
+						<coeff>-0067</coeff> <coeff>-0066</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0065</coeff> <coeff>-0064</coeff> <coeff>-0062</coeff> <coeff>-0059</coeff> <coeff>-0054</coeff> <coeff>-0048</coeff> <coeff>-0039</coeff> <coeff>-0028</coeff> <coeff>-0014</coeff> <coeff>00002</coeff> <coeff>00022</coeff> <coeff>00047</coeff> <coeff>00076</coeff> <coeff>00110</coeff> <coeff>00148</coeff> <coeff>00191</coeff> <coeff>00240</coeff> <coeff>00295</coeff> <coeff>00355</coeff> <coeff>00421</coeff> <coeff>00493</coeff> <coeff>00570</coeff> <coeff>00654</coeff> <coeff>00744</coeff> <coeff>00839</coeff> <coeff>00940</coeff> <coeff>01046</coeff> <coeff>01157</coeff> <coeff>01273</coeff> <coeff>01393</coeff> <coeff>01518</coeff> <coeff>01645</coeff> <coeff>01776</coeff> <coeff>01909</coeff> <coeff>02043</coeff> <coeff>02179</coeff> <coeff>02315</coeff> <coeff>02451</coeff> <coeff>02586</coeff> <coeff>02719</coeff> <coeff>02851</coeff> <coeff>02979</coeff> <coeff>03103</coeff> <coeff>03222</coeff> <coeff>03337</coeff> <coeff>03445</coeff> <coeff>03547</coeff> <coeff>03642</coeff> <coeff>03729</coeff> <coeff>03808</coeff> <coeff>03878</coeff> <coeff>03939</coeff> <coeff>03991</coeff> <coeff>04032</coeff> <coeff>04063</coeff> <coeff>04084</coeff> <coeff>04095</coeff> 
+					</coeffs>
+					<index>0</index>
+				</SetDecimFiltCoeffs>
+				<SetDecimFiltDecimation>8</SetDecimFiltDecimation>
+				<SetDemodDecimFiltIntervals>
+					<depths>
+						<depth>0.00164587</depth>
+						<depth>0.00453338</depth>
+						<depth>0.00742088</depth>
+						<depth>0.01030837</depth>
+						<depth>0.01319587</depth>
+						<depth>0.01608338</depth>
+						<depth>0.01897088</depth>
+						<depth>0.02185838</depth>
+						<depth>0.02474588</depth>
+						<depth>0.02763338</depth>
+						<depth>0.03052088</depth>
+						<depth>0.03340838</depth>
+						<depth>0.03629588</depth>
+						<depth>0.03918338</depth>
+						<depth>0.04207088</depth>
+						<depth>0.04495838</depth>
+						<depth>0.04784588</depth>
+						<depth>0.04984788</depth>
+						<depth>0.05184988</depth>
+						<depth>0.05384225</depth>
+						<depth>0.05584425</depth>
+						<depth>0.05784625</depth>
+						<depth>0.05984825</depth>
+						<depth>0.06185025</depth>
+						<depth>0.06384262</depth>
+						<depth>0.06584462</depth>
+						<depth>0.06784662</depth>
+						<depth>0.06984862</depth>
+						<depth>0.07185063</depth>
+						<depth>0.07384300</depth>
+						<depth>0.07584500</depth>
+						<depth>0.18784700</depth>
+					</depths>
+					<index>0</index>
+				</SetDemodDecimFiltIntervals>
+				<SetDemodFreqs>
+					<demodFreqs>
+						<freq>3.49998e+06</freq>
+						<freq>3.49998e+06</freq>
+						<freq>3.49998e+06</freq>
+						<freq>3.49998e+06</freq>
+						<freq>3.49998e+06</freq>
+						<freq>3.49998e+06</freq>
+						<freq>3.49998e+06</freq>
+						<freq>3.49998e+06</freq>
+						<freq>3.49998e+06</freq>
+						<freq>3.49998e+06</freq>
+						<freq>3.49998e+06</freq>
+						<freq>3.49998e+06</freq>
+						<freq>3.49998e+06</freq>
+						<freq>3.49998e+06</freq>
+						<freq>3.49998e+06</freq>
+						<freq>3.49998e+06</freq>
+						<freq>3.49998e+06</freq>
+						<freq>3.49998e+06</freq>
+						<freq>3.49998e+06</freq>
+						<freq>3.49998e+06</freq>
+						<freq>3.49998e+06</freq>
+						<freq>3.49998e+06</freq>
+						<freq>3.49998e+06</freq>
+						<freq>3.49998e+06</freq>
+						<freq>3.49998e+06</freq>
+						<freq>3.49998e+06</freq>
+						<freq>3.49998e+06</freq>
+						<freq>3.49998e+06</freq>
+						<freq>3.49998e+06</freq>
+						<freq>3.49998e+06</freq>
+						<freq>3.49998e+06</freq>
+						<freq>3.49998e+06</freq>
+					</demodFreqs>
+					<index>0</index>
+				</SetDemodFreqs>
+				<SetDynamicRange>
+					<value>67</value>
+					<index>0</index>
+				</SetDynamicRange>
+				<SetFIRXFilter>false</SetFIRXFilter>
+				<SetGrayScaleMap>
+					<range>256</range>
+					<enable>1</enable>
+				</SetGrayScaleMap>
+				<SetTGC>
+					<tgcProfiles>
+						<tgcProfile depth="0.02" gain="-1" />
+						<tgcProfile depth="0.04" gain="5" />
+						<tgcProfile depth="0.06" gain="10" />
+						<tgcProfile depth="0.08" gain="13" />
+						<tgcProfile depth="0.1" gain="19" />
+						<tgcProfile depth="0.12" gain="17" />
+						<tgcProfile depth="0.14" gain="16" />
+						<tgcProfile depth="0.16" gain="9" />
+						<tgcProfile depth="0.18" gain="6" />
+					</tgcProfiles>
+					<index>0</index>
+					<analogStartDepth>0.001</analogStartDepth>
+					<digitalStartDepth>0.001</digitalStartDepth>
+					<digitalGainFraction>0.2</digitalGainFraction>
+					<maxGradientA>60000</maxGradientA>
+					<maxGradientD>200000</maxGradientD>
+				</SetTGC>
+				<SetTransmitVoltage>100</SetTransmitVoltage>
+				<EnableProcessing>1</EnableProcessing>
+			</COMMANDS>
+		</FrameDef>
+		<FrameDef>
+			<PARAMETERS>
+				<mode>PWD</mode>
+				<reverse>0</reverse>
+				<rail>RAIL_B</rail>
+			</PARAMETERS>
+			<SUBFRAMES>
+				<SubFrameDef>
+					<REFPARAMETERS>
+						<!-- ===== EDIT PWD BEAM POSITION (0..127 in the 128-beam B-mode sector) =====
+						     Keep a SINGLE PWD line by setting endBeamPosition = startBeamPosition + 1.
+						     64:65 is the sector centre (0 deg); ~20:21 (left) or ~107:108 (right) steers ~20.5 deg
+						     to reduce the beam-to-flow angle on a tilted channel. Tune in real time on the channel. -->
+						<startBeamPosition>64</startBeamPosition>
+						<endBeamPosition>65</endBeamPosition>
+						<refSFDIdx>0</refSFDIdx>
+					</REFPARAMETERS>
+					<COMMANDS>
+						<AddImageLayout>
+						  <name>layout0</name>
+						  <width>512</width>
+						  <height>256</height>
+							<!--<ul x="0" z="0" />-->
+							<!--<lr x="0" z="0" />-->
+						</AddImageLayout>
+					</COMMANDS>
+				</SubFrameDef>
+			</SUBFRAMES>
+			<COMMANDS>
+				<SetBrightness>
+				  <value>48</value>
+				  <index>2</index>
+				</SetBrightness>
+				<SetDynamicRange>
+				  <value>63</value>
+				  <index>2</index>
+				</SetDynamicRange>
+				<SetDemodDecimFiltIntervals>
+					<depths>
+						<depth>0.30000000</depth>
+						<depth>0.30000000</depth>
+						<depth>0.30000000</depth>
+						<depth>0.30000000</depth>
+						<depth>0.30000000</depth>
+						<depth>0.30000000</depth>
+						<depth>0.30000000</depth>
+						<depth>0.30000000</depth>
+						<depth>0.30000000</depth>
+						<depth>0.30000000</depth>
+						<depth>0.30000000</depth>
+						<depth>0.30000000</depth>
+						<depth>0.30000000</depth>
+						<depth>0.30000000</depth>
+						<depth>0.30000000</depth>
+						<depth>0.30000000</depth>
+						<depth>0.30000000</depth>
+						<depth>0.30000000</depth>
+						<depth>0.30000000</depth>
+						<depth>0.30000000</depth>
+						<depth>0.30000000</depth>
+						<depth>0.30000000</depth>
+						<depth>0.30000000</depth>
+						<depth>0.30000000</depth>
+						<depth>0.30000000</depth>
+						<depth>0.30000000</depth>
+						<depth>0.30000000</depth>
+						<depth>0.30000000</depth>
+						<depth>0.30000000</depth>
+						<depth>0.30000000</depth>
+						<depth>0.30000000</depth>
+						<depth>0.30000000</depth>
+					</depths>
+					<index>1</index>
+				</SetDemodDecimFiltIntervals>
+				<SetDemodFreqs>
+					<demodFreqs>
+						<freq>3.00000e+06</freq>
+						<freq>3.00000e+06</freq>
+						<freq>3.00000e+06</freq>
+						<freq>3.00000e+06</freq>
+						<freq>3.00000e+06</freq>
+						<freq>3.00000e+06</freq>
+						<freq>3.00000e+06</freq>
+						<freq>3.00000e+06</freq>
+						<freq>3.00000e+06</freq>
+						<freq>3.00000e+06</freq>
+						<freq>3.00000e+06</freq>
+						<freq>3.00000e+06</freq>
+						<freq>3.00000e+06</freq>
+						<freq>3.00000e+06</freq>
+						<freq>3.00000e+06</freq>
+						<freq>3.00000e+06</freq>
+						<freq>3.00000e+06</freq>
+						<freq>3.00000e+06</freq>
+						<freq>3.00000e+06</freq>
+						<freq>3.00000e+06</freq>
+						<freq>3.00000e+06</freq>
+						<freq>3.00000e+06</freq>
+						<freq>3.00000e+06</freq>
+						<freq>3.00000e+06</freq>
+						<freq>3.00000e+06</freq>
+						<freq>3.00000e+06</freq>
+						<freq>3.00000e+06</freq>
+						<freq>3.00000e+06</freq>
+						<freq>3.00000e+06</freq>
+						<freq>3.00000e+06</freq>
+						<freq>3.00000e+06</freq>
+						<freq>3.00000e+06</freq>
+					</demodFreqs>
+					<index>1</index>
+				</SetDemodFreqs>
+				<SetTimeScale>7</SetTimeScale>
+				<SetPRF>
+					<!-- ===== EDIT PWD PRF (Hz) =====
+					     Tune PRF in real time so the systolic Doppler waveform fills a clear fraction of the
+					     +/-PRF/2 Nyquist range without aliasing (typical phantom range: 3500-5000 Hz). -->
+					<prf>5000</prf>
+					<!-- Fixed slow-time ensemble length (256 pulses per line). Do not change unless instructed. -->
+					<repeatCnt>256</repeatCnt>
+				</SetPRF>
+				<!-- STUDENT PARAMETER only when assigned: axial range decimation. -->
+				<SetRangeGateDecimation>10</SetRangeGateDecimation>
+				<SetTGC>
+					<tgcProfiles>
+						<tgcProfile depth="0.01" gain="30" />
+						<tgcProfile depth="0.02" gain="29" />
+					</tgcProfiles>
+					<index>1</index>
+					<analogStartDepth>0.001</analogStartDepth>
+					<digitalStartDepth>0.001</digitalStartDepth>
+					<digitalGainFraction>0.2</digitalGainFraction>
+					<maxGradientA>60000</maxGradientA>
+					<maxGradientD>200000</maxGradientD>
+				</SetTGC>
+				<SetTransmitVoltage>60</SetTransmitVoltage>
+				<EnableProcessing>1</EnableProcessing>
+			</COMMANDS>
+		</FrameDef>
+	</FRAMES>
+	<COMMANDS>
+		<AddScanConverter>layout0</AddScanConverter>
+		<SetLogarithm>false</SetLogarithm>
+		<SetProbeIndex>0</SetProbeIndex>
+		<SetTwoPointGammaCurve>
+			<p1 x="86" y="75" />
+			<p2 x="180" y="190" />
+		</SetTwoPointGammaCurve>
+		<EnableScanConverter>
+			<name>layout0</name>
+			<enable>1</enable>
+		</EnableScanConverter>
+	</COMMANDS>
+</ScanDef>
+</SCAN>

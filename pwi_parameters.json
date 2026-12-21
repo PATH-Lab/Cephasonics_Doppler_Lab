@@ -1,0 +1,29 @@
+{
+  "frames": 200,
+  "prf": 500.0,
+  "firing_prf_hz": 2500.0,
+  "tx_frequency": 2500000.0,
+  "cycles": 3,
+  "angle": 0.0,
+  "angles_deg": [
+    -20.0,
+    -10.0,
+    0.0,
+    10.0,
+    20.0
+  ],
+  "start_depth": 0.005,
+  "end_depth": 0.08,
+  "decimation": 4,
+  "sample_rate_hz": 10000000.0,
+  "voltage": 60,
+  "gain": 40,
+  "speed": 1540.0,
+  "elements": 64,
+  "aperture": 0.016,
+  "element_pitch_m": 0.00025,
+  "mapping": 1,
+  "nominal_duration_s": 0.4,
+  "data_stage": 1,
+  "sample_type": "signed int16 channel data (5 steered angles per compounded frame)"
+}

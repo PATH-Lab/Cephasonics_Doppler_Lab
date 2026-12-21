@@ -1,0 +1,20 @@
+{
+  "grid": {
+    "x_min_m": -0.035,
+    "x_max_m": 0.035,
+    "nx": 141,
+    "nz": 192
+  },
+  "svd": {
+    "remove_low_ranks": 5,
+    "keep_through_rank": 80
+  },
+  "pwd": {
+    "range_gate_half_width_samples": 2,
+    "beam_index": 0
+  },
+  "tube_rois": [
+    {"name": "tube_A", "x_m": -0.006, "z_m": 0.057, "radius_m": 0.0035},
+    {"name": "tube_B", "x_m": 0.006, "z_m": 0.062, "radius_m": 0.0035}
+  ]
+}

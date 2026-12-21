@@ -1,0 +1,39 @@
+ONE-TIME LAB-STATION INITIALIZATION
+===================================
+
+These steps are for the instructor or laboratory administrator. Students do
+not need to run the scripts in this directory.
+
+Run the initialization once on the ultrasound laboratory computer after the
+CUSDK and its required licenses are installed.
+
+1. Connect and power on the ultrasound system.
+
+2. Open a terminal and change to the PW_Doppler_Student_Lab directory.
+
+3. Run:
+
+       bash Initialization/initialize_station.sh --hardware
+
+   If the CUSDK is not installed at /usr/local/cusdk, run instead:
+
+       CUSDK_ROOT=/path/to/cusdk bash Initialization/initialize_station.sh --hardware
+
+The initialization checks the required programs and CUSDK files, confirms
+that the fixed PWD configurations and shared PWI parameter file are present,
+compiles the plane-wave acquisition program, and checks access to the hardware
+and required licenses.
+
+Initialization is complete when the script reports that the station passed.
+The compiled program will be located at:
+
+    plane_wave_capture/plane_wave_capture
+
+Run the initialization again only after replacing the lab folder, changing
+the plane-wave C++ source, updating the CUSDK installation, or deleting the
+compiled program.
+
+If the folder is stored on a filesystem mounted with the noexec option, copy
+the complete PW_Doppler_Student_Lab folder to a normal Linux filesystem before
+initializing it.
+

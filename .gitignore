@@ -1,0 +1,47 @@
+# Local lab data dumps, logs, and cached outputs
+/data/
+analysis_results/
+*.log
+*.npz
+
+# Authoring, version history, screenshots, and figure scratch folders
+/Screenshots/
+/screenshots/
+/versions/
+/Figures/
+/PWD_gate_tests/
+/PWD_Configurations/archive_*/
+/Initialization/PWD_Source/
+/PW_Doppler_Lab_Instructions_*.docx
+/run_all_pwd_conditions.sh
+/analysis/analyze_lab.py
+
+# AI agent & QA utility artifacts
+.qa_*/
+.agents/
+.claude/
+.codex/
+.gemini/
+AGENTS.md
+CLAUDE.md
+
+# Local backups
+*.bak*
+*_backup_*
+
+# Compiled C++ binaries and build intermediates (built on target CUSDK station)
+/plane_wave_capture/plane_wave_capture
+*.o
+*.o.d
+*.d
+*.so
+*.exe
+
+# Python / Jupyter caches and OS metadata
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
+desktop.ini
+~$*
